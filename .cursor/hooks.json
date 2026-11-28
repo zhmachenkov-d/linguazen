@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "postToolUse": [
+      {
+        "command": "/usr/local/share/nvm/current/bin/tokenade hookwrap-cursor-mcp-post",
+        "description": "Fold verbose MCP tool results before the model reads them"
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "/usr/local/share/nvm/current/bin/tokenade hookwrap-pretool",
+        "description": "Route shell commands and file reads through tokenade for token-optimized output",
+        "matcher": "Shell|Read"
+      }
+    ]
+  }
+}
