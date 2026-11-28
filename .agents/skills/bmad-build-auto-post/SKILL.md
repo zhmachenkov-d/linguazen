@@ -3,7 +3,8 @@ name: bmad-build-auto-post
 description: >-
   Orchestrator finalize after one bmad-build-auto run: read plan status and
   Auto Run Result, route blocked/ready-for-dev/built, contract-verify built
-  work, auto tickets.py mark done, then ask before follow-up review or PR.
+  work, mark done (repo: tickets.py mark; tracker: write+mirror+plan edit),
+  then ask before follow-up review or PR.
   Use when invoked by name, after bmad-build-auto, or to accept/finalize an
   unattended build.
 ---
@@ -37,8 +38,8 @@ Report `blocked_reason` / Blocking condition. Do **not** `mark done`.
 
 Recovery hints:
 
-- `intent gap`: plan may have a sibling `.patch`; if the patch matches intent → `git apply`, `tickets.py mark <ref> in-review`, re-dispatch; if wrong → fix intent, `mark draft` (or delete stub plan), re-dispatch.
-- Other blocks: fix cause, then `tickets.py mark <ref> <resume-status>` to clear blocked fields, or delete a frontmatter-only stub and start fresh.
+- `intent gap`: plan may have a sibling `.patch`; if the patch matches intent → `git apply`, set plan resume status (repo: `tickets.py mark <ref> in-review`; tracker: edit plan frontmatter to `in-review`, and `write`+`mirror` if the board should move), re-dispatch; if wrong → fix intent, set `draft` the same store-aware way (or delete stub plan), re-dispatch.
+- Other blocks: fix cause, then clear blocked fields — repo: `tickets.py mark <ref> <resume-status>`; tracker: edit plan frontmatter (and `write`+`mirror` when the tracker item must move) — or delete a frontmatter-only stub and start fresh. Never call `mark` on a tracker store.
 - `blocked plan supplied` / `dropped plan supplied`: do not overwrite; clear or drop deliberately first.
 
 Stop.
@@ -74,16 +75,28 @@ Do **not** invent project test commands.
 
 Skip this step for non-ticket work (no tree `ref` / empty frontmatter `ticket`).
 
+Resolve store as in `bmad-build-auto-pre` (`store` from `_bmad/custom/ticketing-store-config.toml`, else `repo`).
+
 On verify pass for a tree ticket:
 
 1. If the entry has `done_checkpoint` (from `find` / `next` row): report it, ask for approval to continue, and **wait**. On no → stop without marking.
 2. Otherwise (default): mark immediately — no ask.
 
+**Repo store:**
+
 ```bash
 uv run --no-project "{project-root}/_bmad/method/scripts/tickets.py" --project-root "{project-root}" mark <ref> done
 ```
 
-Tracker store / exit `2` → report; do not force. Repo store failure → `HALT: mark done failed`.
+Failure → `HALT: mark done failed`.
+
+**Tracker store** (any non-`repo`): do **not** call `mark` (it exits `2`). Instead:
+
+1. Run the store's `write` verb to transition the item to `[tickets.status].done` (verbs from the store starter / `read_store` — same pattern as `bmad-agent-po` `references/board.md` Status).
+2. `tickets.py mirror` with stdin JSON including `ref` (or `tracker_id`) and `tracker_status: done`.
+3. Set plan frontmatter `status: done` by editing the plan file (required: `mark` will not write it).
+
+Failure on `write` / `mirror` / plan edit → report and stop; do not retry with `mark`.
 
 ## 5. Deferred findings
 
