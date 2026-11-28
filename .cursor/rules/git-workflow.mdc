@@ -1,11 +1,11 @@
 ---
-description: Apply when helping with local Git operations, commit/PR wording, or post-merge cleanup. Conventional Commits for subjects and PR titles.
+description: Apply when helping with local Git operations, commit/PR wording, or post-merge/close branch cleanup. Conventional Commits for subjects and PR titles.
 alwaysApply: false
 ---
 
 # Git Workflow
 
-Apply when helping with **local Git operations**, **commit/PR wording**, or **post-merge cleanup**.
+Apply when helping with **local Git operations**, **commit/PR wording**, or **post-merge/close branch cleanup**.
 
 **Protected default branch:** never push commits directly to `main`/`master`. Use a feature branch and a PR — see always-on rule `no-direct-main`.
 
@@ -21,7 +21,7 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/) for **git co
 - **Scope** (optional): short noun — e.g. `feat(opentherm):` — omit if it adds noise.
 - **Subject**: imperative ("add" not "added"), **no trailing period**, target **≤ 72 characters**.
 - **Breaking change**: `!` after type/scope and/or footer `BREAKING CHANGE: …`.
-- **Body** (optional): blank line after subject; explain *why*; wrap ~72 chars.
+- **Body** (optional): blank line after subject; explain _why_; wrap ~72 chars.
 - **Footer** (optional): `Refs #123`, `Closes #45`, `Co-authored-by:`, etc.
 
 **PR body** sections:
@@ -44,12 +44,12 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/) for **git co
 - Do not rewrite published `main`/`develop` without team agreement.
 - Rebase/merge from the target branch per project convention; `--force-with-lease` only after an intentional history rewrite on a remote-backed branch.
 
-## After a successful PR merge
+## After PR merge or close
 
-Delete the feature branch on **remote and local** once the PR is merged (unless the user asks to keep it):
+When a PR is **merged** or **closed** (without merge), delete the feature branch on **remote and local** unless the user asks to keep it:
 
 - Prefer `gh pr merge … --delete-branch` when merging via `gh`.
-- If already merged: `git push origin --delete <branch>` and `git branch -d <branch>` (use `-D` only if local is fully merged remotely / user confirms).
+- After close (or if merge already happened without deleting): `git push origin --delete <branch>` and `git branch -d <branch>` (use `-D` only if local is fully merged remotely / user confirms).
 - Switch off the feature branch first (e.g. to `main`) before deleting the local branch.
 - Never delete `main`/`master`/`develop` or other long-lived protected branches.
 
