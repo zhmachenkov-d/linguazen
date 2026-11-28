@@ -1,0 +1,10 @@
+[agent]
+persistent_facts = [
+  "Published tickets are GitHub Issues on zhmachenkov-d/linguazen.specs; local tree under _bmad-output/ stays the source of truth until write/mirror.",
+]
+
+[workflow]
+publication = "at_inception"
+slice_to_epics = """
+An epic is one user-visible capability or learning loop that can ship on its own (for example a study session flow, or deck management). Prefer product seams over tech layers; a layer-only epic needs a Decision: that says why.
+"""
