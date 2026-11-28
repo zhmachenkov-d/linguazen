@@ -29,7 +29,12 @@ uv run --no-project "{project-root}/_bmad/method/scripts/tickets.py" --project-r
 
 ## 2. Store
 
-Repo store only. If `_bmad/custom/ticketing-store-config.toml` exists and sets a non-`repo` store, or `tickets.py` refuses with store exit `2` → `HALT: tracker store; use bmad-agent-po (Sofia)`.
+1. Resolve store: read `store` from `_bmad/custom/ticketing-store-config.toml` when present; otherwise treat as `repo`.
+2. **Repo:** no extra sync. Use `tickets.py next` / `find` as elsewhere in this skill.
+3. **Tracker** (any non-`repo` value): do **not** halt just because the store is a tracker.
+   - Before auto-pick via `next` (no explicit user input): sync per `bmad-agent-po` `references/board.md` Tracker sync — run the store's `query` verb (starter / `read_store`), then `tickets.py mirror` with the JSON array on stdin — then `tickets.py next --synced`. Exit `2` without a prior sync → `HALT: sync tracker then rerun with --synced` (Sofia optional, not required).
+   - Explicit ticket / plan path / free-form: `find` as in step 5; sync is not required for gates on `find`.
+4. Exit `2` from `tickets.py`: treat by the error message (needs sync, wrong verb for this store). Do **not** map every exit `2` to “use Sofia”.
 
 ## 3. Git preflight
 
@@ -48,7 +53,7 @@ Prefer the user's explicit input. Accept **one** of:
 | Intent file   | Path to an unformatted intent file                                                                         |
 | Free-form     | Bounded change request                                                                                     |
 
-If none given: run `tickets.py next` (active initiative). Take the **first** row in `ready_to_start`. Do **not** auto-pick `ready_to_refine` only. Empty → `HALT: nothing ready to start`.
+If none given: run `tickets.py next` (active initiative; on a tracker store use `next --synced` after step 2 sync). Take the **first** row in `ready_to_start`. Do **not** auto-pick `ready_to_refine` only. Empty → `HALT: nothing ready to start`.
 
 Bare refs/titles **not** labeled as tickets are free-form intent, not tree tickets.
 
