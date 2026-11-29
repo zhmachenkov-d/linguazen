@@ -22,7 +22,11 @@ jobs:
       - name: Install api dependencies
         run: uv sync --frozen
       - name: Run pytest
-        run: uv run pytest -q
+        run: uv run pytest
+      - name: Run ruff
+        run: uv run ruff check .
+      - name: Run pyright
+        run: uv run pyright
 
   web:
     runs-on: ubuntu-latest
@@ -38,6 +42,10 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - name: Install web dependencies
         run: npm ci
+      - name: Run ng lint
+        run: npx ng lint
+      - name: Run stylelint
+        run: npm run lint:styles
       - name: Run ng test (Vitest)
         run: npm test
         env:
