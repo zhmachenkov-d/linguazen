@@ -1,0 +1,49 @@
+# Default customization values for bmad-loop.
+# Override in _bmad/custom/bmad-loop.toml or
+# _bmad/custom/bmad-loop.user.toml.
+#
+# Merge rules:
+# - Strings / ints / bools replace the default.
+# - Lists append to the default list.
+# - Tables merge key by key.
+
+[workflow]
+
+# Steps to run before the standard activation. Overrides append.
+activation_steps_prepend = []
+
+# Steps to run after persistent facts load but before the workflow begins.
+activation_steps_append = []
+
+# Persistent facts for the whole run. Overrides append.
+# Literal sentence, or file: path/glob under {project-root}.
+persistent_facts = []
+
+# Who marks a verified ticket done through tickets.py.
+# auto: mark done after verify + review pass
+# never: leave the plan at built
+mark_done = "never"
+
+# When a ticket gets the thorough review (build-auto thorough + external bugbot).
+# Matches upstream bmad-loop [tickets] thorough_review.
+# never | high-risk | always
+thorough_review = "high-risk"
+
+# Extra verification commands for the verify step (in addition to plan ## Verification).
+# Empty = rely on the ticket plan / acceptance criteria only.
+verify_commands = []
+
+# Max tickets to process in one loop invocation. 0 = no limit.
+max_tickets = 1
+
+# Optional pinned ticket ref; when set, skip select and process this ticket.
+ticket_ref = ""
+
+# tickets.py path pattern used in step instructions (project resolves at runtime).
+tickets_cli = "uv run {project-root}/_bmad/method/scripts/tickets.py --project-root {project-root}"
+
+# Build skill name for invoke.py / dispatch.
+build_skill = "bmad-build-auto"
+
+# Scalar: executed at the end of a successful loop cycle (or on final halt after On Complete).
+on_complete = ""

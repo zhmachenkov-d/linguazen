@@ -1,0 +1,4 @@
+[skill]
+bmod = "bmod-method"
+# Project-local orchestrator skill (not published in upstream BMAD-METHOD).
+source = "local:.agents/skills/bmad-loop"
