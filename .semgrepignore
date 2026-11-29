@@ -1,0 +1,4 @@
+# BMad / agent tooling is not product code. AD-21 keeps the same Semgrep CE
+# command at repo root; these paths are excluded so the gate covers api/ and web/.
+_bmad/
+.agents/
