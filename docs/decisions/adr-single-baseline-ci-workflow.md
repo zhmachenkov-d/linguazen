@@ -1,0 +1,3 @@
+# Single default-branch CI workflow with parallel jobs
+
+Baseline CI could have been split across several workflow files as tools were added (tracer, lint floor, Semgrep), which would scatter required-check names and agent-facing run docs. Decision: keep one workflow file `.github/workflows/ci.yml` with parallel jobs (`api`, `web`, and later `semgrep`) unless a story hits a hard reason to split. Why comes from `epic-baseline-ci.md` Notes (2026-11-29: one workflow file unless a story hits a hard reason to split) and the tracer landing commit `ec057fa1d0` (`ci: add install-and-run tracer workflow`), which established that single-file shape later stories extended rather than replaced.

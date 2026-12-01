@@ -1,0 +1,3 @@
+# Semgrep CE ignores `_bmad/` and `.agents/` at repo root
+
+AD-21 pins Semgrep CE to run from the repository root with `semgrep scan --error --config p/python --config p/typescript`, but scanning installed BMad/agent trees floods the gate with non-product findings. Decision: keep that root command and exclude `_bmad/` and `.agents/` via `.semgrepignore` so the gate still covers `api/` and `web/`. Why comes from commit `f6230ea695` (`ci: ignore BMad and agent paths in Semgrep CE`) and its commit message / `.semgrepignore` comment that BMad and agent tooling are not product code while AD-21 keeps the same Semgrep CE command at repo root.
