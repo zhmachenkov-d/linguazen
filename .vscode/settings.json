@@ -1,0 +1,5 @@
+{
+  "git.scanRepositories": ["_bmad-output"],
+  "git.autoRepositoryDetection": true,
+  "git.repositoryScanMaxDepth": 1
+}
