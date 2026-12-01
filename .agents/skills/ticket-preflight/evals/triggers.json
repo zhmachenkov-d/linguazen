@@ -1,0 +1,57 @@
+[
+  { "query": "preflight ticket 2.3", "should_trigger": true },
+  { "query": "prepare the next ticket", "should_trigger": true },
+  { "query": "prep 1.2 for build-auto", "should_trigger": true },
+  { "query": "is 1.2 ready for build-auto?", "should_trigger": true },
+  {
+    "query": "check 2.1 for gaps before we hand it to the unattended build and fix the ticket",
+    "should_trigger": true
+  },
+  {
+    "query": "run preflight headless on the next ticket that isn't refined yet",
+    "should_trigger": true
+  },
+  {
+    "query": "can build-auto build 3.1 without asking anyone? review the ticket and tighten it",
+    "should_trigger": true
+  },
+  { "query": "сделай preflight тикета 2.3", "should_trigger": true },
+  {
+    "query": "подготовь следующий тикет к bmad-build-auto",
+    "should_trigger": true
+  },
+  {
+    "query": "get the next ticket ready for an unattended build",
+    "should_trigger": true
+  },
+  { "query": "ticket build 2.3", "should_trigger": false },
+  {
+    "query": "build the next ticket end to end and open the PR",
+    "should_trigger": false
+  },
+  { "query": "implement 2.3", "should_trigger": false },
+  { "query": "refine 2.3", "should_trigger": false },
+  { "query": "make a ticket for deleting a deck", "should_trigger": false },
+  { "query": "what's ready to start on the board?", "should_trigger": false },
+  {
+    "query": "validate the tickets in the release epic",
+    "should_trigger": false
+  },
+  {
+    "query": "review the code changes on this branch",
+    "should_trigger": false
+  },
+  {
+    "query": "run a party mode on the architecture doc",
+    "should_trigger": false
+  },
+  {
+    "query": "prepare the release bundle for tomorrow",
+    "should_trigger": false
+  },
+  { "query": "напиши тикет на удаление колоды", "should_trigger": false },
+  {
+    "query": "run ticket-build on the next ready ticket",
+    "should_trigger": false
+  }
+]

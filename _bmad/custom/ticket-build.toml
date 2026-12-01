@@ -1,0 +1,8 @@
+[workflow]
+persistent_facts = [
+  "Product repo is linguazen at the workspace root: no separate ticket worktree. Steps 2-6 use {project-root} as the worktree path.",
+  "Branch naming: sanitize the canonical ref (dots to hyphens) plus a kebab-case slug from the title, e.g. 1-2_add-deck-list. Cut from origin/main only when the root is clean and on main; an existing local or remote branch of that name HALTs.",
+  "Never push commits to main or master. Code PRs use gh pr create --base main with Conventional Commits titles and no tracker-key prefix; published GitHub issues go in Related issues / Closes.",
+  "Tracker is GitHub Issues on zhmachenkov-d/linguazen.specs via Sofia. After the code PR opens, move the ticket to [tickets.status].review (label review).",
+  "verify_commands defaults are empty until the app stack lands; rely on the plan's ## Verification commands, or HALT with no verify commands.",
+]
