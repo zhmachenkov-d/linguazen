@@ -1,4 +1,5 @@
-# Planning store: git submodule → zhmachenkov-d/linguazen.specs (_bmad-output/)
+# Planning output (own repo: zhmachenkov-d/linguazen.specs)
+/_bmad-output/
 
 # tokenade — per-project cache / scaffold flag / dedup refs
 .tokenade/
