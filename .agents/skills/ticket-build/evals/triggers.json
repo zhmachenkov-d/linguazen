@@ -1,0 +1,50 @@
+[
+  { "query": "run ticket-build", "should_trigger": true },
+  { "query": "ticket build 2.3", "should_trigger": true },
+  {
+    "query": "build the next ticket end to end and open the PR",
+    "should_trigger": true
+  },
+  { "query": "ship 1.2 with build-auto", "should_trigger": true },
+  {
+    "query": "pick the next startable ticket, build it with build-auto, review it, verify and open a pull request",
+    "should_trigger": true
+  },
+  {
+    "query": "take 2.1 from in progress all the way to a PR unattended: build, deep review, verify, move to review",
+    "should_trigger": true
+  },
+  {
+    "query": "run ticket-build headless on whatever ticket is ready to start",
+    "should_trigger": true
+  },
+  { "query": "запусти ticket-build на 2.3", "should_trigger": true },
+  {
+    "query": "возьми следующий готовый тикет и доведи его до PR через bmad-build-auto",
+    "should_trigger": true
+  },
+  {
+    "query": "orchestrate build-auto for the next ready ticket and put it up for review",
+    "should_trigger": true
+  },
+  { "query": "implement 2.3", "should_trigger": false },
+  {
+    "query": "fix the login redirect bug, plan it, code it, review it",
+    "should_trigger": false
+  },
+  { "query": "preflight ticket 2.3", "should_trigger": false },
+  { "query": "is 1.2 ready for build-auto?", "should_trigger": false },
+  {
+    "query": "prepare the next ticket for an unattended build",
+    "should_trigger": false
+  },
+  { "query": "what's ready to start on the board?", "should_trigger": false },
+  { "query": "move 2.3 to In Progress on GitHub", "should_trigger": false },
+  {
+    "query": "review the code changes on this branch",
+    "should_trigger": false
+  },
+  { "query": "open a PR for my current branch", "should_trigger": false },
+  { "query": "напиши тикет на удаление колоды", "should_trigger": false },
+  { "query": "сделай preflight тикета 2.3", "should_trigger": false }
+]
