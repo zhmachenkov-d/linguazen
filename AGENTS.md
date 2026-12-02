@@ -33,3 +33,74 @@ Vocabulary-learning app (flashcards, spaced repetition, quizzes, progress). App 
 - Conventional Commits for commit subjects and PR titles (`feat`, `fix`, `docs`, …); see `.cursor/rules/git-workflow.mdc`.
 
 <!-- /bmad:context -->
+
+## Agent run and verify
+
+Authoritative agent run/verify notes for the baseline. Prefer this section over any TBD stack/test lines inside the managed `bmad:context` block above.
+
+### Local run
+
+From `api/`:
+
+```bash
+uv sync
+uv run fastapi dev --port 8000
+```
+
+From `web/`:
+
+```bash
+npm ci
+npm run start
+```
+
+`npm run start` runs `ng serve` with the project's `proxyConfig` (`web/angular.json` → `proxy.conf.json`) so the browser uses same-origin `/api`.
+
+### Compose bring-up and tear-down
+
+From the repo root:
+
+```bash
+docker compose up --build -d
+```
+
+Wait/retry until ready (fail on timeout). After verify:
+
+```bash
+docker compose down
+```
+
+Do not treat a bare non-detached `docker compose up --build` as the complete Compose lifecycle.
+
+### CI verify
+
+Point at `.github/workflows/ci.yml`. Jobs: `api`, `web`, and `semgrep`. Green CI is the package floor — not integrated hello/health proof.
+
+From `api/` (job `api`):
+
+- `uv sync --frozen`
+- `uv run pytest`
+- `uv run ruff check .`
+- `uv run pyright`
+- SCA: `uv export --frozen --no-dev --no-emit-project -o requirements-ci.txt`, then `pip-audit -r requirements-ci.txt` (pip-audit may be CI-provisioned)
+
+From `web/` (job `web`):
+
+- `npm ci`
+- `npx ng lint`
+- `npm run lint:styles`
+- `npm test`
+- `npm run build -- --configuration=production`
+- SCA: `npm audit --audit-level=high`
+
+From repo root (job `semgrep`):
+
+- `semgrep scan --error --config p/python --config p/typescript`
+
+### Hello / health confirmation
+
+**Local:** API `GET http://localhost:8000/health` → JSON `{"status":"ok"}`. Web hello path: Angular dev server on port `4200` calling `/api/health` through the proxy.
+
+**Compose (host):** `GET http://localhost:8000/health` and `GET http://localhost:8080/api/health` both → JSON `{"status":"ok"}`.
+
+From a nested workspace/devcontainer, in-container `localhost` is not the Docker host — prove publish with Docker-host/`127.0.0.1` reachability (for example `docker run --rm --network host curlimages/curl:8.12.1 -fsS http://127.0.0.1:8000/health` and the same for `http://127.0.0.1:8080/api/health`), as established by story 3.1.
