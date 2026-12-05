@@ -104,3 +104,11 @@ From repo root (job `semgrep`):
 **Compose (host):** `GET http://localhost:8000/health` and `GET http://localhost:8080/api/health` both → JSON `{"status":"ok"}`.
 
 From a nested workspace/devcontainer, in-container `localhost` is not the Docker host — prove publish with Docker-host/`127.0.0.1` reachability (for example `docker run --rm --network host curlimages/curl:8.12.1 -fsS http://127.0.0.1:8000/health` and the same for `http://127.0.0.1:8080/api/health`), as established by story 3.1.
+
+### Postgres (`db`) and migrations
+
+- Compose adds unpublished `postgres:17-alpine` as service `db` (no host publish on `5432`). Only `api` uses `DATABASE_URL`; edge ports stay `api` `:8000`, `web` `:8080`.
+- Root `.env.example` documents `DATABASE_URL` (`postgresql+asyncpg://…@db:5432/…`), `SESSION_SECRET`, and agreeing `POSTGRES_*`. Compose passes them via `env_file` / `environment` on `db` and `api`. If you already have `.env`, merge new keys manually — `ensure-env` does not merge.
+- `api` applies Alembic upgrades to head in FastAPI **lifespan** before serving product routes; failure aborts startup. Default unit tests construct `TestClient(app)` without a context manager (lifespan/migrate does not run) and need no live Postgres.
+- **Local prove on the Compose network:** run `api` with `docker compose run --rm api …` or `docker compose exec -T api …` so traffic uses host `db` inside the stack (not a separate host-published Postgres). Example: `docker compose exec -T api uv run alembic current` after detached bring-up.
+
